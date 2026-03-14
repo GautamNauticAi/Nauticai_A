@@ -46,9 +46,14 @@ app = FastAPI(
 )
 
 # Allow React dev server and deployed frontend
+# CORS: Vercel frontend + local dev (no trailing slash)
+_CORS_ORIGINS = [
+    "https://nauticai-a-fw5q.vercel.app",
+    "http://localhost:3000",
+]
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
+    allow_origins=_CORS_ORIGINS,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],

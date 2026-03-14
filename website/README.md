@@ -24,12 +24,6 @@ Set **`data-app-url`** on `<body>` in **`demo.html`** (and optionally `index.htm
 
 ## Run locally
 
-**PowerShell (from project root):**
-```powershell
-.\run-website.ps1
-```
-
-**Or manually:**
 ```powershell
 cd website
 python -m http.server 8080
@@ -46,10 +40,4 @@ Uses **mailto:** — clicking Send opens the visitor's email client with a pre-f
 
 ## Deploy
 
-**AWS S3:**
-```bash
-export NAUTICAI_WEBSITE_BUCKET=your-bucket-name
-./deploy-website-aws.sh
-```
-
-**Other hosts:** Upload the `website/` folder to Netlify, Vercel, GitHub Pages, or any static host. No build step.
+Upload the `website/` folder to Netlify, Vercel, GitHub Pages, or any static host. No build step. Set `data-api-url` and `data-app-url` in `index.html` / `demo.html` to your backend and React app URLs.

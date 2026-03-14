@@ -1,6 +1,0 @@
-{
-  "dependencies": {
-    "recharts": "^2.10.4",
-    "three": "^0.183.2"
-  }
-}

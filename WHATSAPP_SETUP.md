@@ -49,7 +49,7 @@ Where your **backend** runs (local terminal, App Runner, EC2, etc.), set:
 ```powershell
 copy backend\.env.example backend\.env
 # Edit backend\.env and set your real TWILIO_ACCOUNT_SID, TWILIO_AUTH_TOKEN, TWILIO_WHATSAPP_FROM
-.\run-website.ps1
+uvicorn backend.main:app --port 8000
 ```
 
 Sign up and the demo work without WhatsApp. Once the three Twilio vars are set in `backend/.env` and the backend is restarted, "Send test alert" and completion alerts will work.
@@ -60,7 +60,6 @@ Sign up and the demo work without WhatsApp. Once the three Twilio vars are set i
 $env:TWILIO_ACCOUNT_SID = "ACxxxxxxxx..."
 $env:TWILIO_AUTH_TOKEN = "your_auth_token"
 $env:TWILIO_WHATSAPP_FROM = "whatsapp:+14155238886"
-# Then start the backend (or run-website.ps1 in another terminal)
 uvicorn backend.main:app --port 8000
 ```
 

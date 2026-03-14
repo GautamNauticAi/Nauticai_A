@@ -27,9 +27,9 @@ The system replaces manual inspection workflows that traditionally cost **USD 50
 
 > ⚠️ All findings must be verified by a certified marine surveyor before operational decisions are made. This system is advisory in nature.
 
-**Run the website (local or deploy):** See **[DEPLOY.md](DEPLOY.md)** — run locally with `.\run-website.ps1`, deploy to **AWS** with [DEPLOY-AWS.md](DEPLOY-AWS.md), or deploy to **Google Cloud** with `.\deploy-gcp.ps1 -ProjectId YOUR_PROJECT_ID` ([DEPLOY-GCP.md](DEPLOY-GCP.md)). **Before go-live:** see [DEPLOYMENT_CHECKLIST.md](DEPLOYMENT_CHECKLIST.md) so every link, button, and icon works in production.
+**Deploy (production):** Backend on **Google Cloud Run**, frontend on **Vercel** or **Netlify**. See **[PRODUCTION_DEPLOY.md](PRODUCTION_DEPLOY.md)**. For GCP-only steps: [DEPLOY-GCP.md](DEPLOY-GCP.md). **Before go-live:** [DEPLOYMENT_CHECKLIST.md](DEPLOYMENT_CHECKLIST.md).
 
-**Marketing site:** Minimal landing page (About, Contact, Demo gate) in [website/](website/). Run `.\run-website.ps1` or `START-WEBSITE.cmd` → http://localhost:8080. Deploy: `./deploy-website-aws.sh` (set `NAUTICAI_WEBSITE_BUCKET`).
+**Marketing site:** Landing page (About, Contact, Demo gate) in [website/](website/). Run locally: `cd website && python -m http.server 8080` → http://localhost:8080. Deploy with the React app or as static files to any host.
 
 **WhatsApp alerts & PDF to WhatsApp:** Require [Twilio](https://www.twilio.com). See **[WHATSAPP_SETUP.md](WHATSAPP_SETUP.md)** to enable "Send test alert", completion alerts, and "Send PDF to WhatsApp".
 
@@ -192,7 +192,6 @@ nauticai-maritime/
 │   └── merge_datasets.py      # 6 datasets → data/merged/ + data.yaml
 ├── .streamlit/
 │   └── config.toml            # Headless server · dark theme · 200MB upload
-├── packages.txt               # Linux system deps (libgl1-mesa-glx)
 ├── requirements.txt           # Python dependencies
 └── README.md
 ```
@@ -224,13 +223,7 @@ nauticai-maritime/
 3. **Place your image in the project folder**
 	(e.g., `test_image.jpg`)
 
-4. **Run inference (no training needed!)**
-	```bash
-	python predict.py test_image.jpg
-	```
-	- Outputs: `test_image_annotated.jpg` (annotated image), `test_image_detections.json` (detection results)
-
-> The model weights (`best.pt`) are already included in `weights/`. No dataset or retraining required.
+4. **Run inference** — Start the backend (`uvicorn backend.main:app --port 8000`) and use the web app (frontend) or call `POST /api/detect` with your image. Model weights auto-download from Hugging Face on first use.
 
 ---
 

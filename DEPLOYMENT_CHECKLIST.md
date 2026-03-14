@@ -1,6 +1,6 @@
 # NautiCAI — Deployment checklist
 
-Use this before going live so every link, button, and icon works. Applies to **AWS** ([DEPLOY-AWS.md](DEPLOY-AWS.md)) or **Google Cloud** ([DEPLOY-GCP.md](DEPLOY-GCP.md)).
+Use this before going live so every link, button, and icon works. Applies to **Google Cloud** ([DEPLOY-GCP.md](DEPLOY-GCP.md)) + frontend on Vercel/Netlify ([PRODUCTION_DEPLOY.md](PRODUCTION_DEPLOY.md)).
 
 ---
 
@@ -62,7 +62,7 @@ See `backend/.env.example`.
 
 ## 5. Cloud recap
 
-**AWS:** From project root (Git Bash/WSL): `./deploy-aws.sh` then `./deploy-website-aws.sh` (set `NAUTICAI_WEBSITE_BUCKET`). Full steps: [DEPLOY-AWS.md](DEPLOY-AWS.md).
+**GCP:** See [PRODUCTION_DEPLOY.md](PRODUCTION_DEPLOY.md) and [DEPLOY-GCP.md](DEPLOY-GCP.md).
 
 **Google Cloud:** Backend → build image, push to Artifact Registry, deploy to Cloud Run. Website → set `data-api-url` / `data-app-url` in `website/*.html`, then `firebase deploy --only hosting`. Full steps: [DEPLOY-GCP.md](DEPLOY-GCP.md).
 
